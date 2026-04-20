@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "JobTracker - 求职辅助插件",
+  "version": "1.0",
+  "description": "一键提取招聘网站岗位信息并同步到 JobTracker。",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "*://*.zhipin.com/*",
+    "*://*.tencent.com/*",
+    "*://*.qq.com/*",
+    "*://*.xiaohongshu.com/*",
+    "http://localhost:3001/*",
+    "https://trae6opyi9eu.vercel.app/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.zhipin.com/job_detail/*", 
+        "*://www.zhipin.com/job_detail/*",
+        "*://careers.tencent.com/jobdesc.html*",
+        "*://join.qq.com/post_detail.html*",
+        "*://job.xiaohongshu.com/job-detail*"
+      ],
+      "js": ["src/content_scripts/universal.js"]
+    }
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  }
+}

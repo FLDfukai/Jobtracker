@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>JobTracker</title>
+  <style>
+    body {
+      width: 300px;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #333;
+    }
+    h1 {
+      font-size: 18px;
+      margin-top: 0;
+      color: #2563eb;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    p {
+      font-size: 14px;
+      color: #666;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      text-align: center;
+      margin-top: 16px;
+    }
+    .btn:hover {
+      background-color: #1d4ed8;
+    }
+    .status {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #059669;
+      display: none;
+    }
+    .settings {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #e5e7eb;
+    }
+    .settings-label {
+      font-size: 12px;
+      color: #6b7280;
+      margin-bottom: 6px;
+    }
+    .settings-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .settings-input {
+      flex: 1;
+      font-size: 12px;
+      padding: 8px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      outline: none;
+    }
+    .settings-input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+    }
+    .mini-btn {
+      font-size: 12px;
+      padding: 8px 10px;
+      border: 1px solid #d1d5db;
+      background: #fff;
+      border-radius: 6px;
+      cursor: pointer;
+      color: #374151;
+    }
+    .mini-btn:hover {
+      background: #f9fafb;
+    }
+    .mini-btn.primary {
+      border-color: transparent;
+      background: #2563eb;
+      color: #fff;
+    }
+    .mini-btn.primary:hover {
+      background: #1d4ed8;
+    }
+  </style>
+</head>
+<body>
+  <h1>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+    JobTracker
+  </h1>
+  <p>在支持的招聘网站详情页，点击下方按钮一键提取岗位信息。</p>
+  
+  <button id="extractBtn" class="btn">提取当前岗位</button>
+  <div id="statusMsg" class="status">✅ 提取成功！请前往网页版查看。</div>
+
+  <div class="settings">
+    <div class="settings-label">插件配对码（在桌面软件首页查看）</div>
+    <div class="settings-row">
+      <input id="pairCodeInput" class="settings-input" placeholder="6 位数字，例如 123456" />
+      <button id="pairBtn" class="mini-btn primary" title="配对并保存 Token">配对</button>
+    </div>
+    <div id="pairHint" class="settings-label" style="margin-top: 6px;">未配对：先配对再同步</div>
+
+    <div class="settings-label">同步后端地址（本地测试可填 http://localhost:3001）</div>
+    <div class="settings-row">
+      <input id="apiBaseUrlInput" class="settings-input" placeholder="http://localhost:3001 或 https://..." />
+      <button id="saveApiBaseUrlBtn" class="mini-btn primary" title="保存后端地址">保存</button>
+    </div>
+    <div class="settings-row" style="margin-top: 8px;">
+      <button id="setLocalBtn" class="mini-btn" title="一键切换到本地后端">本地</button>
+      <button id="setOnlineBtn" class="mini-btn" title="一键切换到线上后端">线上</button>
+    </div>
+  </div>
+
+  <script src="src/popup.js"></script>
+</body>
+</html>

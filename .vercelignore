@@ -1,0 +1,4 @@
+release/
+dist-electron/
+electron/
+node_modules/
